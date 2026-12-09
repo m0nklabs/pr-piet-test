@@ -1,0 +1,42 @@
+# Eenmalige end-to-end test: draait de GESYNCHRONISEERDE fork (branch, nog niet
+# main) op een echte PR. Bewijst dat de merge nog reviewt vóór er iets naar
+# main van de fork gaat. Verwijdert zichzelf daarna.
+name: fork-sync-e2e
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  review-with-synced-fork:
+    runs-on: [self-hosted, Linux]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Snapshot repo voor de artifact-context
+        run: |
+          mkdir -p .pr_piet
+          echo "# repo snapshot" > .pr_piet/context.md
+          # Klein, echt bestand zodat de artifact-tak iets te injecteren heeft.
+          ls -R . | head -40 >> .pr_piet/context.md
+
+      - name: Review met de gesynchroniseerde fork
+        uses: m0nklabs/pr-agent@sync/upstream-2026-12-08
+        with:
+          artifact_path: .pr_piet/context.md
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENAI_KEY: ${{ secrets.GUARDIAN_API_KEY }}
+          OPENAI.API_BASE: http://172.17.0.1:11434/v1
+          config.model: openai/github-copilot/openai/gpt-6.1-sol
+          config.temperature: "1"
+          config.ai_timeout: "900"
+          config.publish_output: "true"
+          config.fallback_models: "[]"
