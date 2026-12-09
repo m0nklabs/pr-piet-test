@@ -22,10 +22,15 @@ jobs:
 
       - name: Snapshot repo voor de artifact-context
         run: |
+          # Eerst weg: een PR kan .pr_piet/context.md als symlink hebben
+          # meegeleverd, en dan schrijft deze stap door naar het doel buiten de
+          # checkout (bevinding van de reviewer op deze test-PR).
+          rm -rf .pr_piet
           mkdir -p .pr_piet
-          echo "# repo snapshot" > .pr_piet/context.md
-          # Klein, echt bestand zodat de artifact-tak iets te injecteren heeft.
-          ls -R . | head -40 >> .pr_piet/context.md
+          {
+            echo "# repo snapshot"
+            ls -R . | head -40
+          } > .pr_piet/context.md
 
       - name: Review met de gesynchroniseerde fork
         uses: m0nklabs/pr-agent@sync/upstream-2026-12-08
