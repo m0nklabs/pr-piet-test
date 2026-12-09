@@ -48,5 +48,8 @@ jobs:
           # Zonder deze twee skipt pr-agent een synchronize-event ("Skipping
           # action: synchronize") en wordt het model nooit aangeroepen -- de
           # reusable workflow zet ze ook (tier 1).
+          # Upstream voegde een harde gate toe: zonder resolvebare input-limiet
+          # weigert pr-agent het model. Productie zet deze klep ook.
+          config.custom_model_max_tokens: "1048576"
           github_action_config.handle_push_trigger: "true"
           github_action_config.push_commands: '["/review"]'
