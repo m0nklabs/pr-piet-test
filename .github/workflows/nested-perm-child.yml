@@ -1,0 +1,11 @@
+name: nested-perm-child
+on:
+  workflow_call:
+jobs:
+  wants-write:
+    runs-on: self-hosted
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - run: echo "child job draaide"
