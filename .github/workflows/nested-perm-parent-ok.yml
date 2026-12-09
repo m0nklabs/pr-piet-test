@@ -1,0 +1,10 @@
+name: nested-perm-parent-ok
+on:
+  pull_request:
+    types: [opened, synchronize]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  call-child:
+    uses: ./.github/workflows/nested-perm-child.yml
