@@ -31,6 +31,7 @@ themselves there; 01, 06, 07 and 08 need the commit opened.
 
 ## The trade-off in one line
 
-Visible in the list (02/03/04/05) costs truthfulness about who is accountable; keeping the author
-field honest (01/06/07/08) costs a click. The only forms that stay both honest *and* greppable are
-01, 06 and 07.
+Only form 05 keeps all three at once: visible in the commit list, greppable, and the author field
+still says who is accountable. Forms 01, 06 and 07 are equally honest and greppable, but stay
+invisible until the commit is opened. Forms 02, 03 and 04 buy visibility by spending the author
+field or by claiming co-authorship, and 08 is readable but neither greppable nor visible.
